@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GR8R Task Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center">G8</div>
+      <div>
+        <h1 class="text-lg font-bold text-slate-900">GR8R Task Management</h1>
+        <p class="text-xs text-slate-500">Project & Team Workflow Tracker</p>
+      </div>
+    </div>
+    <button id="clearCompletedBtn" class="text-xs font-medium text-slate-500 hover:text-rose-600 transition">Clear Completed</button>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <!-- Add Task Form -->
+    <form id="taskForm" class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-8 grid grid-cols-1 md:grid-cols-12 gap-3">
+      <input id="taskTitle" type="text" required placeholder="Task title (e.g., Update Cloudflare DNS)" class="md:col-span-5 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <select id="taskPriority" class="md:col-span-2 px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+        <option value="High">High Priority</option>
+        <option value="Medium" selected>Medium Priority</option>
+        <option value="Low">Low Priority</option>
+      </select>
+      <input id="taskDueDate" type="date" class="md:col-span-3 px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+      <button type="submit" class="md:col-span-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm py-2 px-4 rounded-lg transition">+ Add Task</button>
+    </form>
+
+    <!-- Kanban Columns -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section class="bg-slate-100/80 p-4 rounded-xl border border-slate-200">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-semibold text-sm text-slate-700 uppercase tracking-wider">To Do</h2>
+          <span id="count-todo" class="text-xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <div id="list-todo" class="space-y-3 min-h-[200px]"></div>
+      </section>
+
+      <section class="bg-amber-50/60 p-4 rounded-xl border border-amber-200/80">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-semibold text-sm text-amber-800 uppercase tracking-wider">In Progress</h2>
+          <span id="count-inprogress" class="text-xs font-semibold bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <div id="list-inprogress" class="space-y-3 min-h-[200px]"></div>
+      </section>
+
+      <section class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-200/80">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-semibold text-sm text-emerald-800 uppercase tracking-wider">Done</h2>
+          <span id="count-done" class="text-xs font-semibold bg-emerald-200/80 text-emerald-900 px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <div id="list-done" class="space-y-3 min-h-[200px]"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
